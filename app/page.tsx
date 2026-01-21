@@ -4,6 +4,7 @@ import { MOCK_INVOICES } from "@/lib/mock/invoices";
 
 export default function Home() {
   console.log(MOCK_INVOICES);
+  const inv = MOCK_INVOICES[0];
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -15,6 +16,8 @@ export default function Home() {
           height={20}
           priority
         />
+
+        <pre>{JSON.stringify(inv, null, 2)}</pre>;
         <div className={styles.intro}>
           <h1>To get started, edit the page.tsx file.</h1>
           <p>

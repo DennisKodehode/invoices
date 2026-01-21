@@ -8,9 +8,9 @@ export type InvoiceItem = {
 
 export type Invoice = {
   id: string;
-  number: string; // e.g. INV-10234
+  number: string;
   status: InvoiceStatus;
-  currency: "NOK";
+  currency: "NOK"; // or string
   amounts: {
     subtotal: number;
     tax: number;

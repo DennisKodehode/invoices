@@ -1,7 +1,9 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import { MOCK_INVOICES } from "@/lib/mock/invoices";
 
 export default function Home() {
+  console.log(MOCK_INVOICES);
   return (
     <div className={styles.page}>
       <main className={styles.main}>

@@ -1,5 +1,6 @@
 import { MOCK_INVOICES } from "@/lib/mock/invoices";
 import Link from "next/link";
+import styles from "./page.module.css"
 
 type PageProps = {
   searchParams?: Promise<{
@@ -67,75 +68,8 @@ export default async function InvoicesPage({ searchParams }: PageProps) {
 }
 
   return (
-    <main style={{ padding: 24, display: "grid", gap: 12 }}>
-      <h1>Invoices</h1>
+    <main className={styles.page}>
 
-      <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-  <span>Sort:</span>
-
-  <Link
-    href={hrefWith({ page: 1, sort: "createdAt" })}
-    style={{ fontWeight: sortKey === "createdAt" ? 700 : 400 }}
-  >
-    createdAt
-  </Link>
-
-  <Link
-    href={hrefWith({ page: 1, sort: "total" })}
-    style={{ fontWeight: sortKey === "total" ? 700 : 400 }}
-  >
-    total
-  </Link>
-
-  <Link href={hrefWith({ page: 1, dir: sortDir === "asc" ? "desc" : "asc" })}>
-    {sortDir === "asc" ? "asc" : "desc"}
-  </Link>
-
-  <span style={{ marginLeft: 12 }}>Page size:</span>
-
-  <Link
-    href={hrefWith({ page: 1, size: 10 })}
-    style={{ fontWeight: pageSize === 10 ? 700 : 400 }}
-  >
-    10
-  </Link>
-
-  <Link
-    href={hrefWith({ page: 1, size: 25 })}
-    style={{ fontWeight: pageSize === 25 ? 700 : 400 }}
-  >
-    25
-  </Link>
-</div>
-
-      <p>
-        Total: {totalCount} — Page {page} of {totalPages}
-      </p>
-
-      <nav style={{ display: "flex", gap: 12, alignItems: "center" }}>
-        {page > 1 ? (
-          <Link href={hrefWith({ page: page - 1 })}>Prev</Link>
-        ) : (
-          <span>Prev</span>
-        )}
-        <span>
-          Page {page} of {totalPages}
-        </span>
-        {page < totalPages ? (
-          <Link href={hrefWith({ page: page + 1 })}>Next</Link>
-        ) : (
-          <span>Next</span>
-        )}
-      </nav>
-
-      <ul style={{ display: "grid", gap: 8 }}>
-        {pageItems.map((inv) => (
-          <li key={inv.id}>
-            <strong>{inv.number}</strong> — {inv.customer.name} — {inv.status} —{" "}
-            {inv.amounts.total} {inv.currency}
-          </li>
-        ))}
-      </ul>
     </main>
   );
 }

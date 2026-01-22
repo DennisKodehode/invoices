@@ -44,27 +44,69 @@ export default async function InvoicesPage({ searchParams }: PageProps) {
   const pageItems = sorted.slice(start, end);
 
   function hrefWith(
-    overrides: Partial<{
-      page: string;
-      sort: "createdAt" | "total";
-      dir: "asc" | "desc";
-      size: "10" | "25";
-    }>,
-  ) {
-    return {
-      pathname: "/invoices",
-      query: {
-        page: String(overrides.page ?? page),
-        sort: overrides.sort ?? (sortKey === "total" ? "total" : "createdAt"),
-        dir: overrides.dir ?? sortDir,
-        size: overrides.size ?? (String(pageSize) as "10" | "25"),
-      },
-    };
-  }
+  overrides: Partial<{
+    page: number;
+    sort: "createdAt" | "total";
+    dir: "asc" | "desc";
+    size: 10 | 25;
+  }>
+) {
+  
+  const nextPage = Math.max(1, overrides.page ?? page);
+
+  const qs = new URLSearchParams({
+  
+    page: String(nextPage),
+
+    sort: overrides.sort ?? sortKey,
+    dir: overrides.dir ?? sortDir,
+    size: String(overrides.size ?? pageSize),
+  });
+
+  return `/invoices?${qs.toString()}`;
+}
 
   return (
     <main style={{ padding: 24, display: "grid", gap: 12 }}>
       <h1>Invoices</h1>
+
+      <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+  <span>Sort:</span>
+
+  <Link
+    href={hrefWith({ page: 1, sort: "createdAt" })}
+    style={{ fontWeight: sortKey === "createdAt" ? 700 : 400 }}
+  >
+    createdAt
+  </Link>
+
+  <Link
+    href={hrefWith({ page: 1, sort: "total" })}
+    style={{ fontWeight: sortKey === "total" ? 700 : 400 }}
+  >
+    total
+  </Link>
+
+  <Link href={hrefWith({ page: 1, dir: sortDir === "asc" ? "desc" : "asc" })}>
+    {sortDir === "asc" ? "asc" : "desc"}
+  </Link>
+
+  <span style={{ marginLeft: 12 }}>Page size:</span>
+
+  <Link
+    href={hrefWith({ page: 1, size: 10 })}
+    style={{ fontWeight: pageSize === 10 ? 700 : 400 }}
+  >
+    10
+  </Link>
+
+  <Link
+    href={hrefWith({ page: 1, size: 25 })}
+    style={{ fontWeight: pageSize === 25 ? 700 : 400 }}
+  >
+    25
+  </Link>
+</div>
 
       <p>
         Total: {totalCount} — Page {page} of {totalPages}
@@ -72,7 +114,7 @@ export default async function InvoicesPage({ searchParams }: PageProps) {
 
       <nav style={{ display: "flex", gap: 12, alignItems: "center" }}>
         {page > 1 ? (
-          <Link href={hrefWith({ page: String(page - 1) })}>Prev</Link>
+          <Link href={hrefWith({ page: page - 1 })}>Prev</Link>
         ) : (
           <span>Prev</span>
         )}
@@ -80,7 +122,7 @@ export default async function InvoicesPage({ searchParams }: PageProps) {
           Page {page} of {totalPages}
         </span>
         {page < totalPages ? (
-          <Link href={hrefWith({ page: String(page + 1) })}>Next</Link>
+          <Link href={hrefWith({ page: page + 1 })}>Next</Link>
         ) : (
           <span>Next</span>
         )}

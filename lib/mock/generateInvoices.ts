@@ -53,7 +53,6 @@ const CUSTOMERS = [
   },
 ];
 
-
 const ITEM_DESCRIPTIONS = [
   "Consulting services",
   "UI/UX design",
@@ -67,9 +66,6 @@ const ITEM_DESCRIPTIONS = [
   "Workshop / training",
 ];
 
-
-
-
 //              HELPER FUNCTIONS
 
 function mulberry32(seed: number) {
@@ -81,36 +77,26 @@ function mulberry32(seed: number) {
   };
 }
 
-
-
 function pickOne<T>(arr: T[], rng: () => number): T {
   const index = Math.floor(rng() * arr.length);
   return arr[index]!;
 }
 
-
-
 function randomInt(min: number, max: number, rng: () => number) {
   return Math.floor(rng() * (max - min + 1)) + min;
 }
-
-
 
 function round2(n: number) {
   return Math.round(n * 100) / 100;
 }
 
-
-
 // returns a random date between now and daysBack days ago
 function randomDateWithinDays(daysBack: number, rng: () => number) {
   const now = Date.now();
   const maxMsBack = daysBack * 24 * 60 * 60 * 1000;
-  const offset = Math.floor(rng() * maxMsBack)
+  const offset = Math.floor(rng() * maxMsBack);
   return new Date(now - offset);
 }
-
-
 
 function computeSubtotal(items: InvoiceItem[]) {
   const subtotal = items.reduce((sum, item) => {
@@ -118,8 +104,6 @@ function computeSubtotal(items: InvoiceItem[]) {
   }, 0);
   return round2(subtotal);
 }
-
-
 
 function generateItems(rng: () => number): InvoiceItem[] {
   const count = randomInt(1, 6, rng); // 1-6 items per invoice
@@ -136,17 +120,16 @@ function generateItems(rng: () => number): InvoiceItem[] {
   return items;
 }
 
-
-
-
 function determineStatus(createdAt: Date, rng: () => number) {
-  const ageDays = Math.floor((Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24));
+  const ageDays = Math.floor(
+    (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24),
+  );
 
   //base randomness
   const roll = rng();
 
   //makes void rare (5% chance)
-  if (roll < 0.05) return "void" as const
+  if (roll < 0.05) return "void" as const;
 
   // makes older invoices have a higher chance to be overdue (if older than 30 days, its a 25% chance it will be overdue)
   if (ageDays > 30) {
@@ -154,20 +137,22 @@ function determineStatus(createdAt: Date, rng: () => number) {
   }
 
   // paid is most common (70% chance)
-  if (roll < 0.70) return "paid" as const;
+  if (roll < 0.7) return "paid" as const;
 
   // new invoices have higher chance of pending (if 30 days or newer and it isnt paid or void it will be pending)
   if (ageDays <= 30) return "pending" as const;
 
   //fallback (overdue)
   return "overdue" as const;
-
 }
 // ---------------------------------------------------------------------
 
-export function generateInvoices(count: number, options?: {seed?: number}): Invoice[] {
+export function generateInvoices(
+  count: number,
+  options?: { seed?: number },
+): Invoice[] {
   const invoices: Invoice[] = [];
-  const rng = mulberry32(options?.seed ?? 42)
+  const rng = mulberry32(options?.seed ?? 42);
 
   for (let i = 0; i < count; i++) {
     const items = generateItems(rng);
@@ -185,7 +170,7 @@ export function generateInvoices(count: number, options?: {seed?: number}): Invo
     const createdAt = createdAtDate.toISOString();
 
     const customer = pickOne(CUSTOMERS, rng);
-    
+
     const invoice: Invoice = {
       id,
       number: invoiceNumber,
@@ -198,7 +183,7 @@ export function generateInvoices(count: number, options?: {seed?: number}): Invo
       },
       customer,
       billing: {
-        address: customer.address
+        address: customer.address,
       },
       createdAt,
       items: items,

@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { InvoicesToolbar } from "@/components/InvoicesToolbar/InvoicesToolbar";
-import { STATUS_OPTIONS } from "@/lib/contstants";
+import { STATUS_OPTIONS, SORT_OPTIONS } from "@/lib/constants";
 
 type PageProps = {
   searchParams?: Promise<{
@@ -11,12 +11,18 @@ type PageProps = {
     sort?: "createdAt" | "total";
     dir?: "asc" | "desc";
     size?: "10" | "25";
+    status?: string;
   }>;
 };
+
+
 
 export default async function InvoicesPage({ searchParams }: PageProps) {
   const sp = (await searchParams) ?? {};
   const pageSize = sp.size === "25" ? 25 : 10;
+
+  const status = sp.status ?? "all";
+  const defaultSort = sp.sort ?? "createdAt"
 
   const parsedPage = Number.parseInt(sp.page ?? "1", 10);
   const safePage =
@@ -72,7 +78,12 @@ export default async function InvoicesPage({ searchParams }: PageProps) {
   return (
     <main className={styles.page}>
       <PageHeader title="Invoices" subtitle={`${totalCountStr} invoices`} />
-      <InvoicesToolbar />
+      <InvoicesToolbar
+      statusValue={status}
+      statusOptions={STATUS_OPTIONS}
+      defaultSort={defaultSort}
+      sortOptions={SORT_OPTIONS}
+       />
     </main>
   );
 }

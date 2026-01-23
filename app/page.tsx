@@ -1,71 +1,78 @@
-import Image from "next/image";
-import styles from "./page.module.css";
 import { MOCK_INVOICES } from "@/lib/mock/invoices";
+import Link from "next/link";
+import styles from "./page.module.css";
+import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { InvoicesToolbar } from "@/components/InvoicesToolbar/InvoicesToolbar";
+import { STATUS_OPTIONS } from "@/lib/contstants";
 
-export default function Home() {
-  console.log(MOCK_INVOICES);
-  const inv = MOCK_INVOICES[0];
+type PageProps = {
+  searchParams?: Promise<{
+    page?: string;
+    sort?: "createdAt" | "total";
+    dir?: "asc" | "desc";
+    size?: "10" | "25";
+  }>;
+};
+
+export default async function InvoicesPage({ searchParams }: PageProps) {
+  const sp = (await searchParams) ?? {};
+  const pageSize = sp.size === "25" ? 25 : 10;
+
+  const parsedPage = Number.parseInt(sp.page ?? "1", 10);
+  const safePage =
+    Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+
+  const sortKey = sp.sort === "total" ? "total" : "createdAt";
+  const sortDir = sp.dir === "asc" ? "asc" : "desc";
+
+  const sorted = [...MOCK_INVOICES].sort((a, b) => {
+    let cmp = 0;
+    if (sortKey === "createdAt") {
+      // ISO is sortable
+      cmp = a.createdAt.localeCompare(b.createdAt);
+    } else {
+      cmp = a.amounts.total - b.amounts.total;
+    }
+
+    return sortDir === "asc" ? cmp : -cmp;
+  });
+
+  const totalCount = sorted.length;
+  const totalCountStr = totalCount.toString();
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+
+  const page = Math.min(safePage, totalPages);
+
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+
+  const pageItems = sorted.slice(start, end);
+
+  function hrefWith(
+    overrides: Partial<{
+      page: number;
+      sort: "createdAt" | "total";
+      dir: "asc" | "desc";
+      size: 10 | 25;
+    }>,
+  ) {
+    const nextPage = Math.max(1, overrides.page ?? page);
+
+    const qs = new URLSearchParams({
+      page: String(nextPage),
+
+      sort: overrides.sort ?? sortKey,
+      dir: overrides.dir ?? sortDir,
+      size: String(overrides.size ?? pageSize),
+    });
+
+    return `/invoices?${qs.toString()}`;
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-
-        <pre>{JSON.stringify(inv, null, 2)}</pre>;
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className={styles.page}>
+      <PageHeader title="Invoices" subtitle={`${totalCountStr} invoices`} />
+      <InvoicesToolbar />
+    </main>
   );
 }

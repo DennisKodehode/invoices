@@ -1,9 +1,19 @@
 import styles from "./InvoicesToolbar.module.css"
 
-export const ToolbarMinTotal = () => {
-    return <input type="number" name="mintotal" id={styles.mintotal} min={0} className={styles.minmaxtotal} />
+type MinTotalProps = {
+  value: string;
+  onChange: (val: string) => void;
+};
+
+export const ToolbarMinTotal = ({ value, onChange }: MinTotalProps) => {
+    return <input type="number" name="minTotal" value={value} onChange={(e) => onChange(e.target.value)} id={styles.mintotal} min={0} className={styles.minmaxtotal} />
 }
 
-export const ToolbarMaxTotal = () => {
-    return <input type="number" name="maxtotal" id={styles.maxtotal} className={styles.minmaxtotal} />
+type MaxTotalProps = {
+  value: string;
+  onChange: (val: string) => void;
+};
+
+export const ToolbarMaxTotal = ({ value, onChange }: MaxTotalProps) => {
+    return <input type="number" name="maxTotal" value={value} onChange={(e) => onChange(e.target.value)} id={styles.maxtotal} className={styles.minmaxtotal} />
 }

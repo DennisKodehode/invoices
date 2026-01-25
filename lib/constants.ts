@@ -15,3 +15,10 @@ export const SORT_OPTIONS: SelectSortOptions[] = [
   { value: "total", label: "Total" }
 ]
 
+
+export type SelectPageOptions = { value: "10" | "25"; label: string };
+
+export const PAGE_OPTIONS: SelectPageOptions[] = [
+  { value: "10", label: "10" },
+  { value: "25", label: "25" },
+];

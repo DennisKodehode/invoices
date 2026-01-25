@@ -1,13 +1,14 @@
 import styles from "./InvoicesToolbar.module.css"
 import { SelectSortOptions } from "@/lib/constants"
 
-interface ToolbarSortProps {
+type Props = {
+  value: string; // "createdAt" | "total" is even better
   options: SelectSortOptions[];
-  defaultSort: string;
-}
+  onChange: (val: string) => void;
+};
 
-export const ToolbarSort = ({ options, defaultSort }: ToolbarSortProps) => {
-    return <select name="sort" id={styles.sort} value={defaultSort}>
+export const ToolbarSort = ({ options, value, onChange }: Props) => {
+    return <select name="sort" id={styles.sort} value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
           {opt.label}
@@ -16,6 +17,10 @@ export const ToolbarSort = ({ options, defaultSort }: ToolbarSortProps) => {
     </select>
 }
 
-export const ToolbarSortButton = () => {
-    return <button className={styles.sort_button}>⇅</button>
+type ButtonProps = {
+  onClick: () => void;
+};
+
+export const ToolbarSortButton = ({ onClick }: ButtonProps) => {
+    return <button type="button" className={styles.sort_button} onClick={onClick} >⇅</button>
 }

@@ -10,6 +10,7 @@ import { ToolbarMinTotal, ToolbarMaxTotal } from "./ToolbarMinMaxTotal";
 import { ToolbarSort, ToolbarSortButton } from "./ToolbarSort";
 import { ToolbarPageSize } from "./ToolbarPageSize";
 import { ToolbarClearFilters } from "./ToolbarClearFilters";
+import { useInvoiceActions } from "@/lib/hooks/useInvoiceActions";
 
 
 
@@ -27,6 +28,7 @@ export const InvoicesToolbar = ({ statusValue, statusOptions, sortOptions, defau
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
+  const { clearFilters } = useInvoiceActions();
 
   const [qValue, setQValue] = useState(() => sp.get("q") ?? "");
   const [minValue, setMinValue] = useState(() => sp.get("minTotal") ?? "");
@@ -71,18 +73,11 @@ const onPageSizeChange = (val: string) => {
 
 // Clear filters
 const onClearFilters = () => {
-  const params = new URLSearchParams(sp.toString());
-  params.delete("q");
-  params.delete("status");
-  params.delete("minTotal");
-  params.delete("maxTotal");
-  params.set("page", "1");
-  const qs = params.toString();
-  router.replace(qs ? `${pathname}?${qs}` : pathname);
-  setQValue("");
+  clearFilters();     // clears URL params (via hook)
+  setQValue("");      // clears controlled inputs
   setMinValue("");
   setMaxValue("");
-}
+};
 
 
 

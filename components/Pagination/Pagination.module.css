@@ -1,0 +1,40 @@
+
+.pagination {
+    display: flex;
+    padding: 16px 0;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.disabled {
+    /* small */
+    font-family: Inter;
+    color: #cbd5e1;
+    font-size: 12px;
+    cursor: not-allowed;
+}
+
+.text {
+    color:  #6B7280;
+
+    /* small */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%; /* 12px */
+
+}
+
+.link{
+    color: #6B7280;
+
+    /* small */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%; /* 12px */
+}

@@ -91,11 +91,10 @@ function round2(n: number) {
 }
 
 // returns a random date between now and daysBack days ago
-function randomDateWithinDays(daysBack: number, rng: () => number) {
-  const now = Date.now();
+function randomDateWithinDays(daysBack: number, rng: () => number, nowMs: number) {
   const maxMsBack = daysBack * 24 * 60 * 60 * 1000;
   const offset = Math.floor(rng() * maxMsBack);
-  return new Date(now - offset);
+  return new Date(nowMs - offset);
 }
 
 function computeSubtotal(items: InvoiceItem[]) {
@@ -120,39 +119,35 @@ function generateItems(rng: () => number): InvoiceItem[] {
   return items;
 }
 
-function determineStatus(createdAt: Date, rng: () => number) {
+function determineStatus(createdAt: Date, rng: () => number, nowMs: number) {
   const ageDays = Math.floor(
-    (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24),
+    (nowMs - createdAt.getTime()) / (1000 * 60 * 60 * 24),
   );
 
-  //base randomness
   const roll = rng();
 
-  //makes void rare (5% chance)
   if (roll < 0.05) return "void" as const;
 
-  // makes older invoices have a higher chance to be overdue (if older than 30 days, its a 25% chance it will be overdue)
   if (ageDays > 30) {
     if (roll < 0.25) return "overdue" as const;
   }
 
-  // paid is most common (70% chance)
   if (roll < 0.7) return "paid" as const;
 
-  // new invoices have higher chance of pending (if 30 days or newer and it isnt paid or void it will be pending)
   if (ageDays <= 30) return "pending" as const;
 
-  //fallback (overdue)
   return "overdue" as const;
 }
-// ---------------------------------------------------------------------
 
 export function generateInvoices(
   count: number,
-  options?: { seed?: number },
+  options?: { seed?: number; nowMs?: number },
 ): Invoice[] {
   const invoices: Invoice[] = [];
   const rng = mulberry32(options?.seed ?? 42);
+
+  // IMPORTANT: stable baseline so server + client generate identical data
+  const nowMs = options?.nowMs ?? Date.UTC(2025, 0, 1);
 
   for (let i = 0; i < count; i++) {
     const items = generateItems(rng);
@@ -166,7 +161,8 @@ export function generateInvoices(
     const id = `inv_${String(i + 1).padStart(6, "0")}`;
 
     const currency = "NOK" as const;
-    const createdAtDate = randomDateWithinDays(365, rng);
+
+    const createdAtDate = randomDateWithinDays(365, rng, nowMs);
     const createdAt = createdAtDate.toISOString();
 
     const customer = pickOne(CUSTOMERS, rng);
@@ -174,19 +170,13 @@ export function generateInvoices(
     const invoice: Invoice = {
       id,
       number: invoiceNumber,
-      status: determineStatus(createdAtDate, rng),
+      status: determineStatus(createdAtDate, rng, nowMs),
       currency,
-      amounts: {
-        subtotal,
-        tax,
-        total,
-      },
+      amounts: { subtotal, tax, total },
       customer,
-      billing: {
-        address: customer.address,
-      },
+      billing: { address: customer.address },
       createdAt,
-      items: items,
+      items,
     };
 
     invoices.push(invoice);

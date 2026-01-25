@@ -1,0 +1,74 @@
+.customer_page {
+    display: flex;
+    width: 1440px;
+    padding: 0 80px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    background: var(--Background, #FFF);
+}
+
+.customer_header_wrapper{
+    display: flex;
+    padding: 32px 0 12px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    align-self: stretch;
+}
+
+.title_table_wrapper{
+    display: flex;
+    padding-top: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: stretch;
+}
+
+.title_wrapper{
+    display: flex;
+    padding-bottom: 6px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.section_title {
+    color: var(--Text-primary, #111827);
+
+    /* Section Title */
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%; /* 16px */
+}
+
+.billing{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: stretch;
+}
+
+.billingLabel{
+    color: var(--Text-muted, #6B7280);
+
+    /* small-500 */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%; /* 12px */
+}
+
+.billingLine{
+    color: #374151;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%; /* 14px */
+}

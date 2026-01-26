@@ -91,7 +91,11 @@ function round2(n: number) {
 }
 
 // returns a random date between now and daysBack days ago
-function randomDateWithinDays(daysBack: number, rng: () => number, nowMs: number) {
+function randomDateWithinDays(
+  daysBack: number,
+  rng: () => number,
+  nowMs: number,
+) {
   const maxMsBack = daysBack * 24 * 60 * 60 * 1000;
   const offset = Math.floor(rng() * maxMsBack);
   return new Date(nowMs - offset);
@@ -126,17 +130,17 @@ function determineStatus(createdAt: Date, rng: () => number, nowMs: number) {
 
   const roll = rng();
 
-  if (roll < 0.05) return "void" as const;
+  if (roll < 0.05) return "Void" as const;
 
   if (ageDays > 30) {
-    if (roll < 0.25) return "overdue" as const;
+    if (roll < 0.25) return "Overdue" as const;
   }
 
-  if (roll < 0.7) return "paid" as const;
+  if (roll < 0.7) return "Paid" as const;
 
-  if (ageDays <= 30) return "pending" as const;
+  if (ageDays <= 30) return "Pending" as const;
 
-  return "overdue" as const;
+  return "Overdue" as const;
 }
 
 export function generateInvoices(

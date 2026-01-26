@@ -1,4 +1,4 @@
-export type InvoiceStatus = "paid" | "pending" | "overdue" | "void";
+export type InvoiceStatus = "Paid" | "Pending" | "Overdue" | "Void";
 
 export type InvoiceItem = {
   description: string;

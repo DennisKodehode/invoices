@@ -16,3 +16,6 @@
 - Data is generated and processed client-side (no backend / API layer).
 - UI loading/error states are demonstrated via a `debug` query param (e.g. `?debug=loading|error|empty`) rather than real network requests.
 - Minimal styling (kept clean and readable, not heavily designed).
+
+
+- Figma Design : https://www.figma.com/design/LaLNNPRVy9mPWmXjzBqTjr/Invoices?node-id=0-1&t=D47AgRZb1asVX1DW-1

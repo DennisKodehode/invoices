@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invoices (React + Next.js + TypeScript)
 
-## Getting Started
+## Mock data generation
+- I generate the dataset locally in TypeScript (no external API).
+- `lib/mock/generateInvoices.ts` creates invoices with nested data (`amounts`, `customer`, `billing.address`, `items[]`) and realistic totals.
+- `lib/mock/invoices.ts` exports the generated list (250 invoices) so the UI has enough data for pagination.
+- Data generation is deterministic via a seeded random function so results stay consistent between reloads.
 
-First, run the development server:
+## Key implementation choices
+- **URL-driven state:** search, filters, sorting, pagination are stored in query params (`q`, `status`, `minTotal`, `maxTotal`, `sort`, `dir`, `page`, `pageSize`) so the page is shareable and refresh-safe.
+- **Client-side data handling:** filtering → sorting → pagination is computed in `components/InvoicesClient/InvoicesClient.tsx` against the local dataset.
+- **Debounced search:** the search input updates the URL after ~300ms to avoid updating on every keystroke.
+- **Reusable components:** `InvoiceTable` and `InvoiceModal` are reused on both the invoices list and the customer page.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Shortcuts / known limitations
+- Data is generated and processed client-side (no backend / API layer).
+- UI loading/error states are demonstrated via a `debug` query param (e.g. `?debug=loading|error|empty`) rather than real network requests.
+- Minimal styling (kept clean and readable, not heavily designed).

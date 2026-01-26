@@ -30,10 +30,18 @@ textarea {
   margin: 0;
   appearance: none; /* modern */
   -webkit-appearance: none; /* Safari */
+  color: var(--Text-primary, #111827);
+
+  /* small */
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 12px */
 }
 
 select {
-  color: var(--Text-muted, #6b7280);
+  color: var(--Text-primary, #111827);
 
   /* small */
   font-family: Inter;
@@ -81,7 +89,7 @@ a:focus {
 }
 
 input::placeholder {
-  color: var(--Text-muted, #6b7280);
+  color: var(--Text-primary, #111827);
 
   /* small */
   font-family: Inter;

@@ -164,6 +164,16 @@
   outline: 2px solid #2563eb;
   outline-offset: -2px;
 }
+.p_cell{
+  color: var(--Text-primary, #111827);
+
+/* Body */
+font-family: Inter;
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 100%; /* 14px */
+}
 
 .paid {
   color: var(--Paid, #16a34a);

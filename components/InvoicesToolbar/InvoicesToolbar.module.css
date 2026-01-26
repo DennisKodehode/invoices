@@ -99,7 +99,7 @@
   border: rgb(180, 178, 178) solid 1px;
   background: var(--Background, #fff);
 
-  color: var(--Text-muted, #6b7280);
+  color: var(--Text-primary, #111827);
 
   /* Body */
   font-family: Inter;
@@ -128,7 +128,7 @@
   border-radius: 6px;
   background: #fff;
   padding: 0 4 0 4;
-  color: #6b7280;
+  color: var(--Text-primary, #111827);
 
   /* small */
   font-family: Inter;

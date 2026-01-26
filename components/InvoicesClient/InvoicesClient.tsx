@@ -9,6 +9,7 @@ import { InvoiceTable } from "@/components/InvoiceTable/InvoiceTable";
 import { InvoiceTableLoading } from "@/components/InvoiceTable/InvoiceTableLoading";
 import { InvoiceTableNoData } from "@/components/InvoiceTable/InvoiceTableNoData";
 import { InvoiceTableNoResult } from "@/components/InvoiceTable/InvoiceTableNoResult";
+import { InvoiceTableError } from "../InvoiceTable/InvoiceTableError";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { InvoiceModal } from "@/components/InvoiceModal/InvoiceModal";
 import { Invoice } from "@/lib/types";
@@ -164,6 +165,8 @@ export default function InvoicesClient({ searchParams, invoices }: { searchParam
 
       {debug === "loading" ? (
         <InvoiceTableLoading />
+      ) : debug === "error" ? (
+        <InvoiceTableError />
       ) : data.length === 0 ? (
         <InvoiceTableNoData />
       ) : filtered.length === 0 ? (

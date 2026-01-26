@@ -2,11 +2,9 @@ import { MOCK_INVOICES } from "@/lib/mock/invoices";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import styles from "./page.module.css";
-import { InvoiceTable } from "@/components/InvoiceTable/InvoiceTable";
+import CustomerClient from "@/components/CustomerClient/CustomerClient";
 
-export default async function CustomerPage(
-  props: PageProps<"/customer/[id]">,
-) {
+export default async function CustomerPage(props: PageProps<"/customer/[id]">) {
   const { id: customerId } = await props.params;
 
   const customerInvoices = MOCK_INVOICES.filter(
@@ -35,7 +33,7 @@ export default async function CustomerPage(
         <div className={styles.title_wrapper}>
           <h2 className={styles.section_title}>Invoices</h2>
         </div>
-        <InvoiceTable invoices={newestFirst} />
+        <CustomerClient invoices={newestFirst} />
       </div>
     </main>
   );

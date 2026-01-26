@@ -1,20 +1,19 @@
 export type SelectStatusOption = { value: string; label: string };
 
 export const STATUS_OPTIONS: SelectStatusOption[] = [
-  { value: "all", label: "All" },
-  { value: "paid", label: "Paid" },
-  { value: "pending", label: "Pending" },
-  { value: "overdue", label: "Overdue" },
-  { value: "void", label:"Void"}
+  { value: "All", label: "All" },
+  { value: "Paid", label: "Paid" },
+  { value: "Pending", label: "Pending" },
+  { value: "Overdue", label: "Overdue" },
+  { value: "Void", label: "Void" },
 ];
 
-export type SelectSortOptions = { value: string; label: string};
+export type SelectSortOptions = { value: string; label: string };
 
 export const SORT_OPTIONS: SelectSortOptions[] = [
   { value: "createdAt", label: "Created" },
-  { value: "total", label: "Total" }
-]
-
+  { value: "total", label: "Total" },
+];
 
 export type SelectPageOptions = { value: "10" | "25"; label: string };
 

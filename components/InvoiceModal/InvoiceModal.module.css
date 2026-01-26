@@ -20,6 +20,7 @@
   z-index: 99;
   border-radius: 0.5rem;
   background: var(--Background, #fff);
+  align-self: center;
 }
 
 .modal_header {

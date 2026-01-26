@@ -90,3 +90,39 @@ input::placeholder {
   font-weight: 400;
   line-height: 100%; /* 0.75rem */
 }
+
+dialog {
+  /* Remove UA layout/skin */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+
+  /* Remove default sizing quirks */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+
+  /* Reset text defaults */
+  font: inherit;
+}
+
+/* When open, many browsers center it with default margins.
+   You control positioning yourself. */
+dialog[open] {
+  /* optional: prevents some default centering behavior in certain UAs */
+  /* inset: auto; */
+}
+
+/* Backdrop reset */
+dialog::backdrop {
+  background: transparent;
+}
+
+/* Optional: if you use focus styles elsewhere */
+dialog:focus {
+  outline: none;
+}

@@ -57,7 +57,7 @@ export function InvoiceModal({ open, invoice, onClose }: Props) {
   const { customer, amounts, items, currency, createdAt, status } = invoice;
 
   return (
-    <div
+    <dialog
       className={styles.overlay}
       role="dialog"
       // click outside closes
@@ -158,6 +158,6 @@ export function InvoiceModal({ open, invoice, onClose }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

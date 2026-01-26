@@ -4,3 +4,89 @@
   margin: 0;
   padding: 0;
 }
+
+/* =========================
+   Minimal reset: button, inputs, select, a
+   ========================= */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* Remove default looks */
+button,
+input,
+select,
+textarea {
+  background: transparent;
+  border: rgb(180, 178, 178) solid 1px;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  appearance: none; /* modern */
+  -webkit-appearance: none; /* Safari */
+}
+
+select {
+  color: var(--Text-muted, #6b7280);
+
+  /* small */
+  font-family: Inter;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 0.75rem */
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* Prevent weird button styles on iOS/Safari */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Remove number spinners (optional, but usually desired) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus {
+  outline: none; /* add your own focus style elsewhere */
+}
+
+input::placeholder {
+  color: var(--Text-muted, #6b7280);
+
+  /* small */
+  font-family: Inter;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 0.75rem */
+}

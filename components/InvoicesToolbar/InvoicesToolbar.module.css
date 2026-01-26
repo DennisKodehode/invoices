@@ -96,7 +96,7 @@
   align-items: center;
   gap: 10px;
   border-radius: 6px;
-  border: 1px solid var(--Border, #e5e7eb);
+  border: rgb(180, 178, 178) solid 1px;
   background: var(--Background, #fff);
 
   color: var(--Text-muted, #6b7280);
@@ -117,7 +117,7 @@
   align-items: center;
   gap: 10px;
   border-radius: 6px;
-  background:  #FFF;
+  background: #fff;
 }
 
 .clear_filters_btn {
@@ -126,9 +126,9 @@
   align-items: center;
   gap: 10px;
   border-radius: 6px;
-  background: #FFF;
-
-  color: #6B7280;
+  background: #fff;
+  padding: 0 4 0 4;
+  color: #6b7280;
 
   /* small */
   font-family: Inter;

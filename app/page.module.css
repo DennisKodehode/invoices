@@ -6,4 +6,5 @@
   align-items: flex-start;
   gap: 0.625rem;
   background: #fff;
+  justify-self: center;
 }
